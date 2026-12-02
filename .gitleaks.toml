@@ -1,9 +1,11 @@
-# Default rules, plus one narrow allowlist: fixture request keys are SHA-256 hashes of
-# (model, messages, temperature, sample), not secrets.
+# Default rules, plus one narrow allowlist for the fixtures/ folder.
+# Fixture request keys are SHA-256 hashes of (model, messages, temperature, sample), not secrets.
+# The allowlist matches only `key": "<hex>"`, so a real token pasted into a fixture is still caught.
+# It uses the single [allowlist] table, because gitleaks before 8.25 ignores [[allowlists]].
 [extend]
 useDefault = true
 
-[[allowlists]]
-description = "fixture request hashes"
+[allowlist]
+description = "fixture request hashes in fixtures/"
 regexTarget = "match"
 regexes = ['''^key": "[0-9a-f]{20,64}"?$''']

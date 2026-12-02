@@ -37,3 +37,7 @@ the build session. Record mode is written and tested against a local server.
 **Skills that fit:** superpowers (TDD, debugging, verification), ponytail and ponytail-review, humanizer for docs.
 
 **Do not read:** `.venv/`, `fixtures/*/*.jsonl` (large, generated), `results/*-tasks.jsonl`, `docs/build/`.
+
+**Current state (2026-12-02):** Maintain. Finished portfolio piece. CI green on `main`. Results still come from the fake model pair.
+
+**Next work:** record real free models when a key exists, then run `cascadelab readme`. Build the budget mode stretch in docs/PROPOSALS.md. See RUNBOOK.md for operations and SCOPE.md for what record mode may do.

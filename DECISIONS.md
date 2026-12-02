@@ -1,5 +1,19 @@
 # DECISIONS
 
+Newest numbered entry on top, right after the --- line. Older dated notes follow the entries.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR.
+- Why: Every project gets the same agent rules, runbook, env names and safety checks, so any agent can pick it up.
+- Options we skipped: A path allowlist for fixtures/ in gitleaks, because it would hide a real token pasted into a fixture. The gitleaks-action, because a pinned binary needs no token.
+- Undo cost: low. Revert the merge commit.
+
+## Older dated notes
+
 - 2026-11-23 Name: `cascadelab`. PyPI `https://pypi.org/pypi/cascadelab/json` answered 404 and npm `https://registry.npmjs.org/cascadelab` answered 404 on 2026-11-23. The repo already has this name.
 - 2026-11-23 Branch: the session may push only `claude/project-thread-z94q4h`, so I built there instead of `claude/build-cascadelab` (brief rule 11).
 - 2026-11-23 Models: no key and the provider hosts answer 403, so every result comes from a fake model pair (`fake-cheap`, `fake-strong`). Options weighed: wait for a key (nobody can add one), use a local model (too big for the 2 GB rule), or fakes. Fakes keep every pipeline step real and honest about being simulated.

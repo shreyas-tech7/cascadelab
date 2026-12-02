@@ -106,3 +106,13 @@ def test_partial_last_line_is_dropped_and_resume_works(tmp_path, server):
     assert len(store.calls) == 4
     assert path.read_text().endswith("}\n")
     assert record(store, prov, tasks, k=1) == 0
+
+
+def test_record_without_key_stops_before_any_call(tmp_path, monkeypatch, capsys):
+    from cascadelab import cli
+
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    out = tmp_path / "groq"
+    assert cli.main(["record", "--provider", "groq", "--out", str(out)]) == 2
+    assert "GROQ_API_KEY" in capsys.readouterr().err
+    assert not out.exists()

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -41,6 +42,11 @@ def _provider(args):
 
 
 def cmd_record(args) -> int:
+    if args.provider != "fake":
+        key_env = OpenAICompatible.PROVIDERS[args.provider][1]
+        if not os.environ.get(key_env):
+            print(f"record --provider {args.provider} needs {key_env}. Set it in .env or the shell.", file=sys.stderr)
+            return 2
     out = (
         Path(args.out)
         if args.out

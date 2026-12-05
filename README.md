@@ -122,6 +122,29 @@ export GROQ_API_KEY=...        # or OPENROUTER_API_KEY with --provider openroute
 ```
 
 `record` resumes where it stopped, so you can spread the calls over several days of free limits.
+`record` stops before any call if the provider key is not set.
+
+### Environment variables
+
+Names only. Copy `.env.example` to `.env` and fill in what you need. Replay and tests need none of them.
+
+- `GROQ_API_KEY`: record mode with `--provider groq`.
+- `OPENROUTER_API_KEY`: record mode with `--provider openrouter`.
+- `CASCADELAB_FASTEMBED`: set it to `1` to use FastEmbed instead of the hash embedder.
+
+### Deploy
+
+There is nothing to deploy. cascadelab is a command line tool and a set of results. GitHub Actions runs CI on every push and pull request. The Record workflow runs only by hand. See [RUNBOOK.md](RUNBOOK.md).
+
+### Folder map
+
+- `src/cascadelab/`: the package. `cli.py` is the entry point.
+- `tests/`: the offline test suite.
+- `data/`: frozen tasks, split, fake world and dated prices.
+- `fixtures/`: recorded model calls.
+- `results/`: replay output behind the tables above.
+- `docs/`: generated pages, the decision guide and build notes.
+- `evals/cases.jsonl`: expected behaviour cases for record and replay.
 
 ## Limits
 
